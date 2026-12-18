@@ -3,6 +3,8 @@
 
 /* a headline starts narrow and light and settles into the bold display face as its page comes in (--p comes from showcase.js / more.js) */
 .set{font-weight:calc(420 + 360 * min(1, var(--p, 1) * 5));font-stretch:calc(75% + 13% * min(1, var(--p, 1) * 5));transition:none}
+.set.set-final{font-weight:780;font-stretch:88%}
+.set .ln{display:block;white-space:nowrap}
 .kick{display:inline-block;margin-bottom:12px;font:700 .82rem/1 var(--body);letter-spacing:.02em;color:var(--cobalt);background:#fff;border:2px solid var(--cobalt);padding:.42em .75em;border-radius:99px;transform:rotate(-1.5deg)}
 .how-head .lede2{margin-top:14px;color:var(--ink2);max-width:36em}
 .ct p,.row p,.sub,.lede{text-wrap:pretty}

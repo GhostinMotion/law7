@@ -17,8 +17,29 @@
   var queued=false;function q(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;tick()})}}
   addEventListener("scroll",q,{passive:true});addEventListener("resize",q);
 
+  /* ---------- set: lock each heading's line breaks at its final bold width ----------
+     The weight/width grows as you scroll; without this the lines get longer and words jump to the next line mid-animation.
+     So the breaks are measured once with the final face (.set-final), then every line is pinned on its own (nowrap). */
+  var allSets=$$("h2.set,h3.set"),lastW=0;
+  function lockLines(){
+    var w=innerWidth;if(w===lastW)return;lastW=w;
+    allSets.forEach(function(h){
+      var text=h.getAttribute("data-text")||h.textContent.trim();h.setAttribute("data-text",text);
+      if(!h.getAttribute("aria-label"))h.setAttribute("aria-label",text);
+      h.classList.add("set-final");
+      h.innerHTML=text.split(/\s+/).map(function(wd){return "<span class=\"wd\">"+wd.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</span>"}).join(" ");
+      var lines=[],top=null;
+      [].forEach.call(h.querySelectorAll(".wd"),function(sp){var t=sp.offsetTop;if(top===null||Math.abs(t-top)>4){lines.push([]);top=t}lines[lines.length-1].push(sp.textContent)});
+      h.innerHTML=lines.map(function(l){return "<span class=\"ln\" aria-hidden=\"true\">"+l.join(" ").replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</span>"}).join("");
+      h.classList.remove("set-final");
+    });
+  }
+  lockLines();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;lockLines();q()});
+  var lb=0;addEventListener("resize",function(){clearTimeout(lb);lb=setTimeout(function(){lockLines();q()},150)});
+
   /* ---------- set: headings outside the scroll chapters ---------- */
-  var sets=$$("h2.set,h3.set").filter(function(h){return !h.closest(".chap")});
+  var sets=allSets.filter(function(h){return !h.closest(".chap")});
   jobs.push(function(){sets.forEach(function(h){
     if(reduce){h.style.setProperty("--p",1);return}
     var r=h.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.95-r.top)/(vh*.45)));
