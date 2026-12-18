@@ -97,6 +97,87 @@
     '<g data-par=".5" data-pop=".3,.4" transform="translate(500 120)"><path d="M0 0L14 36L22 22L36 18Z" fill="'+COB+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="38" width="48" height="24" rx="12" fill="'+COB+'"/><text class="ui" x="42" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">you</text></g>'+
     '<g data-par=".6" data-pop=".4,.5" transform="translate(470 240)"><path d="M0 0L14 36L22 22L36 18Z" fill="'+PINK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="38" width="76" height="24" rx="12" fill="'+PINK+'"/><text class="ui" x="56" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">a friend</text></g>'+
     chip(34,380,236,"one page, two people, Atlas helps both","#fff",INK,".86,.96"));
+  /* ---------- new pages (Dec 2026): Learn mode, the meter, Review, Present, Classes ---------- */
+  function pill(x,y,w,t,on,a,col){col=col||COB;return '<g data-pop="'+a+'" transform="translate('+x+' '+y+')"><rect width="'+w+'" height="30" rx="15" fill="'+(on?col:"#fff")+'" stroke="'+(on?col:INK)+'" stroke-width="2.5"/><text class="ui" x="'+w/2+'" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="'+(on?"#fff":INK)+'">'+t+'</text></g>'}
+  function sticky(x,y,w,h,lines,a,rot,col){var s='<g data-pop="'+a+'" transform="translate('+x+' '+y+') rotate('+(rot||0)+')"><path d="M0 0H'+w+'V'+(h-22)+'L'+(w-22)+' '+h+'H0Z" fill="'+(col||HI)+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M'+(w-22)+' '+h+'V'+(h-22)+'H'+w+'" fill="rgba(0,0,0,.08)" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+    lines.forEach(function(l,i){s+='<text class="hw" x="14" y="'+(34+i*28)+'" font-size="25" font-weight="700" fill="'+INK+'">'+l+'</text>'});return s+'</g>'}
+  SC.learn=page(
+    wipe(34,70,50,"2x + 6 = 14",INK,".02,.14")+
+    '<rect x="22" y="26" width="292" height="62" rx="9" fill="rgba(42,68,245,.06)" stroke="'+COB+'" stroke-width="3" stroke-dasharray="10 7" data-pop=".13,.2"/>'+
+    note(336,30,204,150,[["Get x on its own."],["What's stuck to x?"],["You try first ✎",COB]],".18,.3","Atlas · hint 1")+
+    '<text class="ui" x="338" y="212" font-size="12.5" font-weight="700" fill="#7A86A6" data-in=".26,.32">THE HINT LADDER</text>'+
+    pill(338,222,62,"idea",1,".28,.34")+pill(406,222,66,"setup",0,".3,.36")+pill(478,222,62,"almost",0,".32,.38")+
+    pill(406,222,66,"setup",1,".6,.66")+
+    wipe(34,150,44,"2x = 14 + 6",INK,".36,.48")+
+    '<ellipse cx="226" cy="136" rx="46" ry="26" fill="none" stroke="'+PINK+'" stroke-width="4" stroke-dasharray="9 6" data-pop=".48,.54"/>'+
+    sticky(336,262,206,92,["+6 crosses as −6.","fix that line only"],".5,.6",-2,"#FFD9E2")+
+    stroke("M34 140H290",PINK,4,".56,.62")+
+    wipe(34,218,44,"2x = 14 − 6",COB,".62,.72")+
+    wipe(34,284,44,"2x = 8",COB,".72,.8")+
+    wipe(34,354,52,"x = 4",MINT,".8,.88")+stroke("M178 330l14 15l30 -36",MINT,7,".88,.93")+
+    pill(338,382,198,"✎ explain it back",1,".92,.99",INK));
+  (function(){
+    var days=["S","S","M","T","W","T","F"],t=[0,3,4,0,3,4,5],pk=[0,1,1,0,1,1,1],x0=264,y0=372,w=28,gap=11,u=26,s="";
+    s+=wipe(34,66,40,"my week",INK,".02,.12")+stroke("M34 78C90 88 150 70 200 80",COB,5,".12,.18");
+    s+='<circle cx="120" cy="214" r="74" fill="none" stroke="#E1E8F7" stroke-width="20" data-in=".1,.18"/>';
+    s+='<path d="M120 140A74 74 0 1 1 46 214" fill="none" stroke="'+COB+'" stroke-width="20" stroke-linecap="round" pathLength="1" data-draw=".18,.46"/>';
+    s+='<text class="ui" x="120" y="222" text-anchor="middle" font-size="40" font-weight="800" fill="'+INK+'" data-in=".4,.48">75%</text><text class="ui" x="120" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#7A86A6" data-in=".42,.5">tried first</text>';
+    s+='<path d="M'+(x0-8)+' '+y0+'H'+(x0+7*(w+gap))+'" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round" data-draw=".14,.22"/>';
+    days.forEach(function(d,i){var x=x0+i*(w+gap)+w/2,a=.24+i*.045,b=a+.12;
+      if(t[i])s+='<path d="M'+x+' '+(y0-4)+'V'+(y0-4-t[i]*u)+'" stroke="'+COB+'" stroke-width="'+w+'" pathLength="1" data-draw="'+a.toFixed(2)+','+b.toFixed(2)+'"/>';
+      if(pk[i])s+='<path d="M'+x+' '+(y0-6-t[i]*u)+'V'+(y0-6-t[i]*u-pk[i]*u*.8)+'" stroke="'+HI+'" stroke-width="'+w+'" pathLength="1" data-draw="'+(b-.02).toFixed(2)+','+(b+.06).toFixed(2)+'"/>';
+      s+='<text class="ui" x="'+x+'" y="'+(y0+24)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#7A86A6" data-in=".16,.24">'+d+'</text>';
+    });
+    s+='<g data-pop=".62,.7" transform="translate(34 404)"><rect width="14" height="14" rx="4" fill="'+COB+'"/><text class="ui" x="22" y="12" font-size="14" font-weight="600" fill="'+INK+'">tried first</text><rect x="110" width="14" height="14" rx="4" fill="'+HI+'" stroke="'+INK+'" stroke-width="1.5"/><text class="ui" x="132" y="12" font-size="14" font-weight="600" fill="'+INK+'">peeked</text></g>';
+    s+=chip(34,306,120,"16 problems","#fff",INK,".68,.74")+chip(162,306,86,"20 hints","#fff",INK,".72,.78")+chip(34,346,86,"15 tries","#fff",INK,".76,.82")+chip(128,346,120,"3 day streak",HI,INK,".8,.86");
+    s+=sticky(388,40,150,74,["only I see","this"],".86,.96",5);
+    SC.meter=page(s);
+  })();
+  SC.review=
+    '<g data-par=".55"><rect x="60" y="70" width="400" height="270" rx="14" fill="#E9EEFB" stroke="'+INK+'" stroke-width="4" transform="rotate(-7 260 205)"/></g>'+
+    '<g data-par=".35"><rect x="80" y="58" width="400" height="270" rx="14" fill="#FFF3A8" stroke="'+INK+'" stroke-width="4" transform="rotate(4 280 193)"/></g>'+
+    '<g data-par=".15"><rect x="70" y="48" width="410" height="280" rx="14" fill="#fff" stroke="'+INK+'" stroke-width="4"/>'+
+      '<g stroke="#E1E8F7" stroke-width="2"><path d="M86 130H464M86 178H464M86 226H464M86 274H464"/></g><path d="M124 56V320" stroke="#F3B2C1" stroke-width="2.5"/>'+
+      '<rect x="230" y="34" width="96" height="30" rx="4" fill="'+HI+'" opacity=".85" transform="rotate(-4 278 49)"/>'+
+      '<g data-out=".38,.44"><text class="hw" x="140" y="120" font-size="34" font-weight="700" fill="'+INK+'">Which colour does</text><text class="hw" x="140" y="168" font-size="34" font-weight="700" fill="'+INK+'">chlorophyll reflect?</text><text class="ui" x="140" y="262" font-size="15" font-weight="600" fill="#7A86A6">tap to see the answer</text></g>'+
+      '<g data-in=".44,.5"><text class="hw" x="140" y="120" font-size="40" font-weight="700" fill="'+MINT+'">Green.</text><text class="hw" x="140" y="168" font-size="30" font-weight="700" fill="'+INK+'">It absorbs red and blue</text><text class="hw" x="140" y="212" font-size="30" font-weight="700" fill="'+INK+'">and reflects green.</text></g>'+
+    '</g>'+
+    pill(36,354,116,"again · 10 min",0,".52,.58")+pill(160,354,112,"hard · 2 days",0,".55,.61")+pill(280,354,116,"good · 4 days",1,".58,.64")+pill(404,354,120,"easy · 9 days",0,".61,.67")+
+    '<text class="hw" x="396" y="428" text-anchor="middle" font-size="25" font-weight="700" fill="'+COB+'" data-wipe=".7,.9">↑ back right before I forget</text>';
+  SC.present=page(
+    wipe(34,74,52,"photosynthesis",INK,".02,.16")+stroke("M34 90C160 100 300 82 380 92",COB,6,".16,.22")+
+    wipe(50,150,36,"light + water in",INK,".18,.3")+wipe(50,204,36,"glucose + O₂ out",INK,".26,.38")+
+    stroke("M70 262C140 250 220 286 300 250S420 210 470 236",PINK,7,".4,.66")+
+    '<g data-pop=".62,.68" transform="translate(470 236)"><circle r="12" fill="'+PINK+'" opacity=".35"/><circle r="6" fill="'+PINK+'"/><circle r="2.5" fill="#fff"/></g>'+
+    '<g data-pop=".7,.8" transform="translate(150 350)"><rect width="260" height="48" rx="24" fill="'+INK+'"/><text class="ui" x="32" y="31" font-size="18" font-weight="700" fill="#fff">‹  2 / 9  ›</text><rect x="128" y="8" width="66" height="32" rx="16" fill="#fff"/><text class="ui" x="161" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="'+INK+'">Laser</text><text class="ui" x="222" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#C7D0E6">Draw</text></g>'+
+    '<text class="hw" x="300" y="314" font-size="24" font-weight="700" fill="'+PINK+'" data-in=".66,.74">fades, never saves</text>');
+  (function(){
+    var names=["Sara","Maryam","Omar","Lina","Yousef"],v=[27,27,16,11,6],s="";
+    s+=wipe(34,68,42,"11B Chemistry",INK,".02,.14")+stroke("M34 84C130 94 230 76 300 86",COB,5,".14,.2");
+    s+='<text class="ui" x="34" y="116" font-size="13" font-weight="700" fill="#7A86A6" data-in=".16,.22">QUESTIONS THIS WEEK</text>';
+    names.forEach(function(n,i){var y=152+i*46,a=.2+i*.06;
+      s+='<g data-in="'+a.toFixed(2)+','+(a+.06).toFixed(2)+'"><circle cx="48" cy="'+(y-8)+'" r="15" fill="'+["#FFD93D","#FFD9E2","#DCE5FF","#D4F4EC","#E7E0FF"][i]+'" stroke="'+INK+'" stroke-width="2.5"/><text class="ui" x="48" y="'+(y-3)+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+INK+'">'+n[0]+'</text>'+
+        '<text class="hw" x="74" y="'+y+'" font-size="28" font-weight="700" fill="'+INK+'">'+n+'</text></g>';
+      s+='<path d="M180 '+(y-8)+'H'+(180+v[i]*7.5)+'" stroke="'+COB+'" stroke-width="18" stroke-linecap="round" pathLength="1" data-draw="'+(a+.04).toFixed(2)+','+(a+.2).toFixed(2)+'"/>';
+      s+='<text class="ui" x="'+(192+v[i]*7.5)+'" y="'+(y-2)+'" font-size="16" font-weight="800" fill="'+INK+'" data-in="'+(a+.18).toFixed(2)+','+(a+.24).toFixed(2)+'">'+v[i]+'</text>';
+    });
+    s+=sticky(400,214,140,98,["numbers","only, never","content"],".62,.72",4);
+    s+=chip(34,392,222,"share a board with all 5","#fff",INK,".74,.82")+chip(266,392,200,"weekly report → Ms Huda",HI,INK,".82,.9");
+    SC.classes=page(s);
+  })();
+  SC.kit=
+    '<g data-par=".2"><rect x="40" y="26" width="270" height="380" rx="6" fill="#fff" stroke="'+INK+'" stroke-width="4"/>'+
+    '<text class="ui" x="52" y="50" font-size="12" font-weight="800" fill="#7A86A6" data-in=".02,.1">A4</text>'+
+    wipe(64,104,36,"Cell parts",INK,".04,.16")+
+    stroke("M64 130C140 150 210 120 280 136",INK,5,".14,.24")+
+    '<path d="M64 130C140 150 210 120 280 136" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" pathLength="1" style="stroke-dasharray:.22 1;stroke-dashoffset:-.4" data-in=".28,.36"/>'+
+    '<circle cx="182" cy="132" r="12" fill="none" stroke="'+PINK+'" stroke-width="3" stroke-dasharray="5 4" data-pop=".26,.34"/>'+
+    wipe(64,196,30,"nucleus",INK,".2,.3")+wipe(64,240,30,"mitochondria",INK,".24,.34")+
+    '</g>'+
+    '<g data-par=".6" data-pop=".38,.48" transform="translate(240 300) rotate(-12)"><path d="M0 -34L10 -10L36 -8L16 8L22 34L0 20L-22 34L-16 8L-36 -8L-10 -10Z" fill="'+HI+'" stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"/></g>'+
+    '<g data-par=".45" data-pop=".46,.56" transform="translate(110 330) rotate(8)"><circle r="30" fill="#D4F4EC" stroke="'+INK+'" stroke-width="3.5"/><path d="M-12 1l8 9l16 -18" stroke="'+MINT+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'+
+    '<g data-par=".8" data-pop=".56,.68" transform="translate(340 70) rotate(5)"><rect width="190" height="140" rx="10" fill="#fff" stroke="'+INK+'" stroke-width="4"/><rect x="12" y="12" width="166" height="92" rx="6" fill="#E9EEFB"/><ellipse cx="95" cy="58" rx="56" ry="32" fill="#FFD9E2" stroke="'+INK+'" stroke-width="3"/><circle cx="95" cy="58" r="12" fill="'+COB+'"/><text class="ui" x="16" y="128" font-size="13" font-weight="700" fill="'+INK+'">📌 pinned above the page</text></g>'+
+    chip(340,250,190,"whole or part of a stroke","#fff",INK,".7,.78")+chip(340,292,140,"A4 or Letter",HI,INK,".76,.84")+chip(340,334,170,"stickers, my own too","#fff",INK,".82,.9");
   /* ---------- build ---------- */
   var chaps=[].slice.call(document.querySelectorAll(".chap[data-scene]")),cur=[];
   function make(key,host,alt){
@@ -160,7 +241,8 @@
       var r=c.el.getBoundingClientRect();
       if(r.bottom<-vh*.3||r.top>vh*1.3)return;
       var p=isStatic()?1:Math.max(0,Math.min(1,(vh*.62-r.top)/Math.max(1,r.height-vh*.38)));
-      if(Math.abs(p-c.last)<.0015)return;c.last=p;paint(c,p);
+      if(Math.abs(p-c.last)<.0015)return;c.last=p;paint(c,p);c.el.style.setProperty("--p",p.toFixed(3));
+      if(!isStatic()&&c.svg)c.svg.style.transform="perspective(1400px) rotateY("+((.5-p)*9).toFixed(2)+"deg) rotate("+((p-.5)*3.2).toFixed(2)+"deg)";
       c.el.classList.toggle("on",p>.02&&p<.98);
     });
   }

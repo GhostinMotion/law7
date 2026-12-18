@@ -3,35 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Law7: write it by hand, learn it for real</title>
-<meta name="description" content="I made Law7 for me: a study board where you write by hand, and Atlas gives you a hint first instead of the answer. Review that remembers what you forget, and classes for schools. Now it's for you too.">
+<title>Law7: write it by hand, ask Atlas when you're stuck</title>
+<meta name="description" content="I made Law7 for me: a study notebook where you write by hand, circle what you're stuck on, and Atlas explains it right on your page. Now it's for you too. 10 test spots.">
 <link rel="canonical" href="https://ghostinmotion.github.io/law7/">
 <meta property="og:site_name" content="Law7">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ghostinmotion.github.io/law7/">
-<meta property="og:title" content="Law7: write it by hand, learn it for real">
-<meta property="og:description" content="I made it for me. Now it's for you too. Hints first, not answers. Only 10 test spots.">
+<meta property="og:title" content="Law7: write it by hand, ask Atlas when you're stuck">
+<meta property="og:description" content="I made it for me. Now it's for you too. A study notebook where Atlas explains the part you circled. Only 10 test spots.">
 <meta property="og:image" content="https://ghostinmotion.github.io/law7/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Law7 board with handwritten notes and Atlas giving a first hint.">
+<meta property="og:image:alt" content="The Law7 board: F = m a written by hand, a boxed question, and the Ask Atlas bar.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Law7: write it by hand, learn it for real">
+<meta name="twitter:title" content="Law7: write it by hand, ask Atlas when you're stuck">
 <meta name="twitter:description" content="I made it for me. Now it's for you too. Only 10 test spots.">
 <meta name="twitter:image" content="https://ghostinmotion.github.io/law7/assets/og-image.png">
-<meta name="theme-color" content="#06051a">
-<meta name="color-scheme" content="dark">
+<meta name="twitter:image:alt" content="The Law7 board: F = m a written by hand, a boxed question, and the Ask Atlas bar.">
+<meta name="theme-color" content="#0F1B3D">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/icon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="assets/site.webmanifest">
-<link rel="preload" href="assets/fonts/ink.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/v2/learn.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="css/v2.css">
+<link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/more.css">
 </head>
 <body>
+<!-- Law7 splash: shared by the board and the landing page -->
+<div id="l7s" aria-hidden="true" data-once="1"><div class="l7s-in"><svg viewBox="0 0 64 64" width="92" height="92"><rect width="64" height="64" rx="16" fill="#0F1B3D" stroke="#2A44F5" stroke-width="1.5"/><path class="l7s-a" d="M17 20c9-1.6 19-1.4 30-.6-5 10-11 22-17.5 33" fill="none" stroke="#FFD93D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="l7s-b" d="M25.5 36c5-.6 10-.9 14-.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" pathLength="1"/><circle class="l7s-c" cx="48" cy="48" r="4.2" fill="#5B73FF"/></svg><b>Law<i>7</i></b><span>write it by hand, ask Atlas when you're stuck</span></div></div>
+<style>
+#l7s{position:fixed;inset:0;z-index:99999;background:#0F1B3D;display:grid;place-items:center;pointer-events:none;transition:opacity .45s ease,visibility .45s;color:#fff;font-family:var(--display,Inter),system-ui,sans-serif}
+#l7s.out{opacity:0;visibility:hidden}
+#l7s .l7s-in{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px}
+#l7s b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+#l7s i{font-style:normal;color:#FFD93D}
+#l7s span{font:600 15px/1.4 var(--hand,Caveat),cursive;font-size:19px;color:#9FB0EA;opacity:0;animation:l7sf .5s .9s forwards}
+#l7s .l7s-a{stroke-dasharray:1;stroke-dashoffset:1;animation:l7sd .7s .15s cubic-bezier(.5,0,.2,1) forwards}
+#l7s .l7s-b{stroke-dasharray:1;stroke-dashoffset:1;animation:l7sd .35s .75s ease-out forwards}
+#l7s .l7s-c{opacity:0;transform-origin:48px 48px;animation:l7sp .45s 1s forwards}
+@keyframes l7sd{to{stroke-dashoffset:0}}@keyframes l7sf{to{opacity:1}}@keyframes l7sp{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#l7s .l7s-a,#l7s .l7s-b{animation:none;stroke-dashoffset:0}#l7s .l7s-c,#l7s span{animation:none;opacity:1}}
+</style>
 
 <dialog class="acctdlg" id="acctDlg" aria-labelledby="acctH" aria-describedby="acctB">
   <div class="acctdlg-in">
@@ -49,129 +64,146 @@
     </div>
   </div>
 </dialog>
+<script>
+(function(){var s=document.getElementById("l7s");if(!s)return;
+try{if(s.getAttribute("data-once")==="1"){if(sessionStorage.getItem("l7s")){s.remove();return}sessionStorage.setItem("l7s","1")}}catch(e){}
+var t0=Date.now(),done=false;function go(){if(done)return;done=true;setTimeout(function(){s.classList.add("out");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)},Math.max(0,1500-(Date.now()-t0)))}
+if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(go,5000)})();
+</script>
 
-<header class="nav" id="bar">
-  <div class="nav-in">
-    <a class="logo" href="#top" aria-label="Law7, back to top"><img src="assets/favicon.svg" alt="" width="26" height="26"><span>Law<b>7</b></span></a>
-    <nav aria-label="Sections" class="links"><a href="#learn">Learn mode</a><a href="#review">Review</a><a href="#tools">Tools</a><a href="#schools">For schools</a><a href="#story">Why I built it</a></nav>
-    <a class="pill" href="#apply">Apply</a>
+<div class="paper-grid" id="paperGrid" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/favicon.svg" alt="" width="32" height="32"><span>Law<b>7</b></span></a>
+    <nav aria-label="Sections"><a href="#watch">Watch it work</a><a href="#how">Features</a><a href="#small">Tools</a><a href="#schools">For schools</a><a href="#story">Why I built it</a><a href="#test">The test</a></nav>
+    <a class="btn main small" href="#apply">Apply to test</a>
     <button type="button" class="menub" id="menuB" aria-expanded="false" aria-controls="menuP" aria-label="Menu"><i></i><i></i></button>
   </div>
-  <div class="menup" id="menuP" hidden><a href="#learn">Learn mode</a><a href="#review">Review</a><a href="#tools">Tools</a><a href="#schools">For schools</a><a href="#story">Why I built it</a><a href="#faq">Questions</a><a href="projects.html">My other projects</a><a href="#apply">Apply to test</a></div>
+  <div class="menup" id="menuP" hidden><a href="#watch">Watch it work</a><a href="#how">Features</a><a href="#try">Try the pen</a><a href="#small">Tools</a><a href="#schools">For schools</a><a href="projects.html">My projects</a><a href="#test">The test</a><a href="#faq">Questions</a></div>
 </header>
 
 <main id="top">
-
 <!-- HERO -->
 <section class="hero" aria-labelledby="h1">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="hero-copy">
-    <h1 id="h1"><span>Write it by hand.</span><span class="grad">Learn it for real.</span></h1>
-    <p class="lede">Law7 is the study board I made for myself. Write like it's paper, circle what you're stuck on, and Atlas gives you a hint first, not the answer.</p>
-    <div class="ctas"><a class="btn main" href="#apply">Apply to test</a><a class="btn ghost" href="#learn">See how it teaches</a></div>
-    <div class="slots"><span class="dots" data-dots aria-hidden="true"></span><span data-slots-text>Only 10 testers</span></div>
-  </div>
-  <div class="hero-device" id="heroDevice">
-    <div class="ipad"><img src="assets/v2/learn.webp" width="2200" height="1528" alt="The Law7 board: handwritten notes on photosynthesis, a boxed question, and Atlas in the side panel giving Hint 1 with buttons for another hint, check my try, and the full steps." fetchpriority="high"></div>
-    <p class="hand note-hero" aria-hidden="true">hint first, then I try ↓</p>
-  </div>
-</section>
-
-<!-- STATEMENT -->
-<section class="statement" aria-label="What Atlas is for">
-  <p class="words" id="words">Atlas won't do your homework. It helps you do it: one hint, then your try, then the steps if you still need them. That's the whole idea.</p>
-</section>
-
-<!-- LEARN MODE -->
-<section class="feature" id="learn" aria-labelledby="learnH">
-  <div class="wrap two">
-    <div class="copy">
-      <p class="kicker k-violet">Learn mode</p>
-      <h2 id="learnH">Hints first.<br>Answers when you choose.</h2>
-      <p>Ask Atlas a problem and you get one small hint. Then you pick what happens next, right under the reply.</p>
-      <ol class="ladder" aria-label="The hint ladder">
-        <li><b>Hint 1</b><span>Which idea applies</span></li>
-        <li><b>Hint 2</b><span>The first step, set up</span></li>
-        <li><b>Hint 3</b><span>Everything but the last line</span></li>
-        <li class="full"><b>Full steps</b><span>Then explain it back</span></li>
-      </ol>
-      <p class="fine">Press <em>Check my try</em> and Atlas finds the first line that went wrong, not the whole fix. A small meter shows how often you tried before you peeked. Only you see it.</p>
-    </div>
-    <figure class="shot tall reveal"><img src="assets/v2/meter.webp" width="720" height="1178" loading="lazy" alt="The Learn meter: a ring showing 75 percent tried first, a streak, daily bars of tried first versus peeked, and a Learn mode switch."><figcaption class="hand">I try first most days now</figcaption></figure>
-  </div>
-</section>
-
-<!-- REVIEW -->
-<section class="feature alt" id="review" aria-labelledby="reviewH">
-  <div class="wrap two flip-side">
-    <div class="copy">
-      <p class="kicker k-teal">Review</p>
-      <h2 id="reviewH">It remembers what you forget.</h2>
-      <p>Flashcards you make, questions you missed in a quiz, and quick questions from Atlas's answers all go into one deck. Each card comes back right before you'd forget it.</p>
-      <ul class="ticks">
-        <li>Again, Hard, Good or Easy. Each one shows when you'll see the card next.</li>
-        <li>Weak spots shows the topics you forget most, so you know where to start.</li>
-        <li>Kept on your device. Nothing to set up.</li>
+  <div class="wrap">
+    <div>
+      <h1 id="h1"><span>Write it by hand.</span><span>Ask Atlas when you're stuck.</span></h1>
+      <p class="lede">Law7 is a study notebook I made for myself: write by hand, circle the bit you're stuck on, and Atlas explains it right on your page.</p>
+      <ul class="get" aria-label="What you get">
+        <li><b>A real notebook.</b> Pen, finger or trackpad, with PDFs and homework to write on.</li>
+        <li><b>Atlas on your page.</b> It answers about the exact box you circled and finds your mistake.</li>
+        <li><b>Your own private space.</b> Free while I test it, for 10 people.</li>
       </ul>
+      <div class="ctas"><a class="btn main" href="#apply">Apply to test</a><a class="seelink" href="#watch">or watch it work</a></div>
+      <div class="slots"><span class="dots" data-dots aria-hidden="true"></span><span data-slots-text>Only 10 testers</span></div>
+      <p class="aside">I made it for me. Now it's for you too.</p>
     </div>
-    <div class="demo-card reveal" aria-label="Try a review card">
-      <button type="button" class="dcard" id="dcard" aria-label="A review card. Tap to see the answer">
-        <span class="face f"><span>Which colour of light does chlorophyll reflect?</span><small>Tap to see the answer</small></span>
-        <span class="face b"><span>Green. It absorbs red and blue light and reflects green.</span><small>From my biology notes</small></span>
-      </button>
-      <div class="drate" id="drate" hidden>
-        <button type="button" class="r again">Again<small>10 min</small></button>
-        <button type="button" class="r hard">Hard<small>2 days</small></button>
-        <button type="button" class="r good">Good<small>4 days</small></button>
-        <button type="button" class="r easy">Easy<small>9 days</small></button>
+
+    <div class="deck">
+      <img class="board shot" src="assets/board-shot.jpg" width="1600" height="1000" alt="The Law7 board: F = m times a written by hand, a boxed question, and the Ask Atlas bar open under it." fetchpriority="high">
+
+      <svg class="float f-pen" data-depth="0.16" viewBox="0 0 320 90" style="transform:rotate(-24deg)"><g stroke="#0F1B3D" stroke-width="4" stroke-linejoin="round">
+        <path d="M84 20H280a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12H84Z" fill="#2A44F5"/><rect x="236" y="20" width="18" height="50" fill="#0F1B3D"/><path d="M200 8H262a6 6 0 0 1 6 6v6H200Z" fill="#FFD93D"/>
+        <path d="M84 20L26 45L84 70Z" fill="#E9EEFB"/><path d="M42 45L26 45" stroke-width="7" stroke-linecap="round"/></g></svg>
+      <svg class="float f-hl" data-depth="0.3" viewBox="0 0 260 80" style="transform:rotate(14deg)"><g stroke="#0F1B3D" stroke-width="4" stroke-linejoin="round">
+        <path d="M70 14H226a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10H70Z" fill="#FFD93D"/><rect x="190" y="14" width="22" height="52" fill="#FFF3A8"/><path d="M70 14L24 30V50L70 66Z" fill="#fff"/><path d="M24 30V50" stroke="#FFD93D" stroke-width="9"/></g></svg>
+      <svg class="float f-note" data-depth="0.42" viewBox="0 0 170 170" style="transform:rotate(-7deg)"><path d="M6 8H162V132L132 164H6Z" fill="#FFD93D" stroke="#0F1B3D" stroke-width="4" stroke-linejoin="round"/><path d="M132 164V132H162" fill="#E6BA12" stroke="#0F1B3D" stroke-width="4" stroke-linejoin="round"/>
+        <text class="scribble" x="22" y="62" font-size="34" font-weight="700" fill="#0F1B3D">circle it,</text><text class="scribble" x="22" y="100" font-size="34" font-weight="700" fill="#0F1B3D">then ask</text></svg>
+    </div>
+  </div>
+  <a class="cue" href="#watch" aria-label="Scroll down to watch it work"><span class="mouse" aria-hidden="true"><i></i></span><span>Scroll to watch Atlas work</span></a>
+</section>
+
+<!-- PINNED SCENE -->
+<section class="pin" id="watch" style="--steps:5" aria-labelledby="watchH">
+  <div class="pin-stick">
+    <div class="pin-head">
+      <h2 id="watchH">Watch Atlas work it out.</h2>
+    </div>
+    <div class="stage">
+      <svg id="demo" viewBox="0 0 900 400" role="img" aria-labelledby="demoTitle demoDesc">
+        <title id="demoTitle">Solving 2x + 6 = 14 step by step</title>
+        <desc id="demoDesc">Atlas circles the +6, moves it across the equals sign so it becomes minus 6, combines 14 minus 6 into 8, moves the 2 across so it divides, and finds x equals 4.</desc>
+      </svg>
+      <div class="note"><b>Atlas</b><span id="noteText" aria-hidden="true"></span></div>
+      <div class="bigscroll" id="bigScroll" aria-hidden="true"><b>Scroll</b><svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v44M8 36l16 16 16-16"/></svg></div>
+    </div>
+    <div class="ctl" role="group" aria-label="Playback">
+      <button id="bPlay" class="play" type="button" aria-label="Play"><svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <input id="scrub" type="range" min="0" max="5" step="0.001" value="0" aria-label="Position in the walkthrough">
+      <span class="count" id="count" aria-live="polite">Step 1 of 6</span>
+    </div>
+    <ol class="sr" id="stepsText"></ol>
+  </div>
+</section>
+
+<!-- WHAT IT DOES -->
+<section class="how" id="how" aria-labelledby="howH">
+  <div class="wrap how-head">
+    <h2 id="howH" class="set">Everything a study session needs, and nothing that gets in the way.</h2>
+    <p>Scroll slowly. Each page below writes itself, the way it does in Law7.</p>
+  </div>
+  <div class="chaps">
+    <article class="chap" data-scene="write" style="--tint:#FFF3A8">
+      <div class="chap-in">
+        <div class="ct"><h3>Write like it's paper.</h3><p>Pen, finger or trackpad. On a tablet it ignores your palm, so you can rest your hand like you do on paper. No keyboard, no stopping to type out your sums.</p><ul class="chips"><li>Apple Pencil ready</li><li>Palm ignored</li><li>Pinch to zoom</li></ul></div>
+        <div class="sc" data-alt="A page where Newton's second law, F equals m times a, is written by hand, with a pencil beside it."></div>
       </div>
-      <p class="dnote" id="dnote" aria-live="polite">Try it. Tap the card.</p>
-    </div>
-  </div>
-</section>
-
-<!-- WELCOME -->
-<section class="feature center" id="welcome" aria-labelledby="welcomeH">
-  <div class="wrap">
-    <p class="kicker k-pink">Welcome</p>
-    <h2 id="welcomeH">Every session starts<br>with where you are.</h2>
-    <p class="sub">Open the board and it says hello, shows your week as three rings, and lists what to do next: cards due, your weakest topic, the setup you didn't finish. Then the board writes you a note and gets out of the way.</p>
-    <div class="ipad wide reveal crossfade"><img src="assets/v2/welcome-hello.webp" width="2200" height="1528" loading="lazy" alt="The welcome screen: Welcome back, Ghost, written large over a soft aurora."><img src="assets/v2/welcome.webp" width="2200" height="1528" loading="lazy" alt="The welcome summary: this week's rings for questions, cards and problems, seven day dots, and an Up next list with cards due and Learn mode."></div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section class="tools" id="tools" aria-labelledby="toolsH">
-  <div class="wrap">
-    <h2 id="toolsH" class="center">The rest of the toolbox.</h2>
-    <p class="sub center">Everything a study session needs, already on the board.</p>
-    <div class="bento">
-      <article class="tile t-wide reveal"><div class="tx"><h3>Present</h3><p>Full screen, one page at a time, with a laser pointer that fades and never saves. Perfect for a class presentation.</p></div><div class="media"><img src="assets/v2/present.webp" width="2200" height="1528" loading="lazy" alt="Present mode: a full-screen page of handwritten notes, a red laser trail, and a glass control bar with Laser and Draw."></div></article>
-      <article class="tile reveal"><div class="tx"><h3>Periodic table</h3><p>Tap an element for its facts. Atlas uses the real values, never made-up ones.</p></div><div class="media"><video src="assets/shots/periodic.mp4" poster="assets/shots/periodic.jpg" muted loop playsinline preload="none" aria-label="The periodic table on the board, an element opening"></video></div></article>
-      <article class="tile reveal"><div class="tx"><h3>Calculator</h3><p>Fractions, roots and variables, and the answer goes straight onto your page.</p></div><div class="media"><video src="assets/shots/calculator.mp4" poster="assets/shots/calculator.jpg" muted loop playsinline preload="none" aria-label="The calculator on the board"></video></div></article>
-      <article class="tile small reveal"><span class="ico" style="--a:#ffd166;--b:#f5a524"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><h3>Reads your handwriting</h3><p>Even when it's messy. If one word is too scribbled, it says which.</p></article>
-      <article class="tile small reveal"><span class="ico" style="--a:#5ac8fa;--b:#2f7cf6"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.5"/><path d="M9 8h6M9 11.5h6M9 15h4"/></svg></span><h3>A4 and Letter pages</h3><p>Or keep it infinite. Export to PDF cut exactly at the sheet.</p></article>
-      <article class="tile small reveal"><span class="ico" style="--a:#ff7ab6;--b:#e0457b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><h3>Stickers and pins</h3><p>Mark your pages, or pin a picture that floats above them.</p></article>
-      <article class="tile small reveal"><span class="ico" style="--a:#a58bff;--b:#6a4cff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 10h8M8 14h5"/></svg></span><h3>Study makers</h3><p>A quiz or flashcards from your own notes or PDF. Copy them to Anki too.</p></article>
-      <article class="tile small reveal"><span class="ico" style="--a:#34e0c0;--b:#12a28a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0119 19H9l-6-7z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></svg></span><h3>A smarter eraser</h3><p>Whole stroke or just part of it. Highlighter only, if you want.</p></article>
-      <article class="tile small reveal"><span class="ico" style="--a:#ff8a5c;--b:#ff4d6d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 13l2 2 4-4"/></svg></span><h3>Your homework, on the board</h3><p>Open a worksheet or past paper and write straight on it.</p></article>
-    </div>
+    </article>
+    <article class="chap" data-scene="ask" style="--tint:#DCE5FF">
+      <div class="chap-in">
+        <div class="ct"><h3>Circle what you don't get.</h3><p>Draw a box around the exact line you're stuck on and press Ask. Atlas only looks inside the box, so the answer is about that one bit and not your whole page.</p><ul class="chips"><li>Ask about a box</li><li>or the whole page</li><li>Type it, or say it</li></ul></div>
+        <div class="sc" data-alt="Two lines of algebra with the second one boxed, and an ask bar underneath reading: why did the 4 change sign?"></div>
+      </div>
+    </article>
+    <article class="chap" data-scene="learn" style="--tint:#DCE5FF">
+      <div class="chap-in">
+        <div class="ct"><span class="kick">New · Learn mode</span><h3 class="set">Hints first. Answers when you choose.</h3><p>Ask a problem and Atlas gives you one small hint, then waits for your try. Under every reply: another hint, check my try, or the full steps. Get it wrong and it points at the first line that went wrong, not the whole fix.</p><ul class="chips"><li>Hint 1, 2, 3</li><li>Check my try</li><li>Full steps</li><li>Explain it back</li></ul></div>
+        <div class="sc" data-alt="2x + 6 = 14 boxed. Atlas gives hint 1, get x on its own. The student writes 2x = 14 + 6, which is circled; a pink note says the +6 crosses as minus 6. The student corrects it to 2x = 8 and x = 4 with a green tick. The hint ladder shows idea and setup lit, and an Explain it back button."></div>
+      </div>
+    </article>
+    <article class="chap" data-scene="meter" style="--tint:#D4F4EC">
+      <div class="chap-in">
+        <div class="ct"><span class="kick">New · Learn meter</span><h3 class="set">A quiet meter for trying first.</h3><p>It counts how often you tried before you peeked at the steps, day by day. No scores, no leaderboard. It's just for you, so you can see the habit grow.</p><ul class="chips"><li>Tried vs peeked</li><li>Streak</li><li>Only on your device</li></ul></div>
+        <div class="sc" data-alt="A hand-drawn chart of my week: a ring showing 75 percent tried first, bars for each day in blue for tried first and yellow for peeked, and chips for 16 problems, 20 hints, 15 tries and a 3 day streak."></div>
+      </div>
+    </article>
+    <article class="chap" data-scene="review" style="--tint:#FFD9E2">
+      <div class="chap-in">
+        <div class="ct"><span class="kick">New · Review</span><h3 class="set">It remembers what you forget.</h3><p>Flashcards you make, questions you missed, and quick questions from Atlas's answers all go into one deck. Say how well you knew it, and the card comes back right before you'd forget it.</p><ul class="chips"><li>Again · Hard · Good · Easy</li><li>Weak spots</li><li>From your own notes</li></ul></div>
+        <div class="sc" data-alt="A stack of index cards. The top card asks which colour chlorophyll reflects, then flips to Green. It absorbs red and blue and reflects green. Buttons below show again in 10 minutes, hard 2 days, good 4 days chosen, easy 9 days."></div>
+      </div>
+    </article>
+    <article class="chap" data-scene="draw" style="--tint:#E7E0FF">
+      <div class="chap-in">
+        <div class="ct"><h3>Atlas draws it for you.</h3><p>Ask for a flowchart, a graph, a force diagram or a cell. Atlas draws it by hand on your page next to your notes, then checks that nothing overlaps. It can write out a whole worked solution too, step by step.</p><ul class="chips"><li>Flowcharts</li><li>Graphs</li><li>Force diagrams</li><li>Worked solutions</li></ul></div>
+        <div class="sc" data-alt="A hand-drawn flowchart from light to glucose to oxygen, and a graph of y equals x squared minus 4, both drawn by Atlas."></div>
+      </div>
+    </article>
+    <article class="chap" data-scene="pages" style="--tint:#FFF3A8">
+      <div class="chap-in">
+        <div class="ct"><h3>Write straight on your homework.</h3><p>Open a worksheet, a past paper or a photo of a textbook page and write right on it. Every page keeps your ink. When you're done, pick the pages you want and export them as one PDF with bookmarks.</p><ul class="chips"><li>PDFs and photos</li><li>Folders per subject</li><li>Export to PDF</li></ul></div>
+        <div class="sc" data-alt="A PDF worksheet with a balanced chemical equation written by hand, and an arrow to a single exported PDF."></div>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- TRY THE PEN -->
 <section class="try" id="try" aria-labelledby="tryH">
-  <div class="wrap two">
-    <div class="copy">
-      <h2 id="tryH">Pick up the pen.</h2>
-      <p>This is the same pen that's inside Law7. Write your name, work a sum, doodle a cell. On a tablet it ignores your palm, so rest your hand like you would on paper.</p>
+  <div class="wrap">
+    <div class="try-copy">
+      <h2 id="tryH" class="set">Your turn. Pick up the pen.</h2>
+      <p>This is the same pen that's inside Law7. Write your name, work a sum, doodle a cell. It should feel like paper, even on a phone.</p>
+      <p class="try-fine">On a tablet it ignores your palm, so rest your hand like you would on a desk.</p>
     </div>
     <div class="padwrap">
       <div class="padbar" role="toolbar" aria-label="Pen">
         <span class="sw" id="padSw" role="group" aria-label="Colour"></span>
         <span class="padspace"></span>
-        <button type="button" class="tl" id="padUndo">Undo</button>
-        <button type="button" class="tl" id="padClear">Clear</button>
+        <button type="button" class="tl ghost" id="padUndo">Undo</button>
+        <button type="button" class="tl ghost" id="padClear">Clear</button>
       </div>
       <div class="padbox">
         <canvas id="pad" width="800" height="520" aria-label="A drawing pad: write or draw with a mouse, finger or pen"></canvas>
@@ -181,91 +213,136 @@
   </div>
 </section>
 
-<!-- SCHOOLS -->
-<section class="schools" id="schools" aria-labelledby="schoolsH">
+<!-- TOOLS -->
+<section class="small" id="small" aria-labelledby="smallH">
   <div class="wrap">
-    <p class="kicker k-blue center">For schools</p>
-    <h2 id="schoolsH" class="center">Built by a student.<br>Ready for a class.</h2>
-    <p class="sub center">I made Law7 for my own revision. Now a class can use it together, with a teacher who can see how the week went without ever reading anyone's work.</p>
-    <div class="school-grid">
-      <figure class="shot reveal"><img src="assets/v2/classes.webp" width="1280" height="1484" loading="lazy" alt="A class overview for 11B Chemistry: questions this week, active students, a day-by-day chart, and each student with a small sparkline."></figure>
-      <ul class="school-points">
-        <li><span class="ico" style="--a:#5ac8fa;--b:#2f7cf6"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span><div><h3>A class at a glance</h3><p>Questions per day, who was active and when, a small chart for every student.</p></div></li>
-        <li><span class="ico" style="--a:#34e0c0;--b:#12a28a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg></span><div><h3>Numbers, never content</h3><p>The overview counts activity. Nobody's pages or questions are ever shown, to me or to the teacher.</p></div></li>
-        <li><span class="ico" style="--a:#a58bff;--b:#6a4cff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v5.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V13"/></svg></span><div><h3>Share a board with everyone</h3><p>Post a worksheet or notes once and every student in the class gets it.</p></div></li>
-        <li><span class="ico" style="--a:#ffd166;--b:#f5a524"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span><div><h3>A weekly report for the teacher</h3><p>A short summary you can paste into an email or message.</p></div></li>
-        <li><span class="ico" style="--a:#ff7ab6;--b:#e0457b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5 13.9 12.4 12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/></svg></span><div><h3>AI that keeps them thinking</h3><p>With Learn mode on, Atlas starts with hints and asks students to explain it back.</p></div></li>
-      </ul>
-    </div>
-    <div class="school-cta">
-      <p>Want to try Law7 with your class or school? I'm looking for one or two classes to start with.</p>
-      <a class="btn main" href="mailto:hello.ghostlymatters@gmail.com?subject=Law7%20for%20my%20school&amp;body=Hi%20Ghost%2C%0A%0ASchool%3A%20%0AClass%20%2F%20grade%3A%20%0ASubjects%3A%20%0AHow%20many%20students%3A%20%0A%0A">Bring Law7 to my school</a>
-    </div>
+    <h2 id="smallH" class="set">The tools are already in there.</h2>
+    <p class="small-sub">No switching apps in the middle of homework. Tap one to see it work.</p>
+    <div class="tiles" id="tiles"></div>
   </div>
 </section>
-
-<!-- PRIVACY -->
-<section class="privacy" aria-labelledby="privH">
-  <div class="wrap">
-    <h2 id="privH" class="center">Your boards are sealed.</h2>
-    <div class="trio">
-      <div class="reveal"><b>Locked to you</b><p>Every board is encrypted before it leaves your device, and other testers can't open it.</p></div>
-      <div class="reveal"><b>No content in reports</b><p>Admin screens and class reports show counts only, never your writing.</p></div>
-      <div class="reveal"><b>Leave any time</b><p>Tell me and I close your access. Your boards stay yours.</p></div>
+<dialog class="tdlg" id="toolDlg" aria-labelledby="tdT">
+  <div class="tdlg-in">
+    <button type="button" class="tdlg-x" id="tdX" aria-label="Close">✕</button>
+    <div class="tdlg-media" id="tdM"></div>
+    <div class="tdlg-txt">
+      <h3 id="tdT"></h3><p class="tdlg-lead" id="tdL"></p>
+      <h4>What you can do</h4><ul id="tdU"></ul>
+      <p class="tdlg-atlas" id="tdA"></p>
+      <button type="button" class="btn small tdlg-next" id="tdN">Next tool</button>
     </div>
   </div>
-</section>
+</dialog>
 
-<!-- STORY -->
+<!-- WHY I BUILT IT -->
 <section class="story" id="story" aria-labelledby="whoH">
-  <div class="wrap two">
-    <div class="letter">
-      <h2 id="whoH">Why I built this.</h2>
+  <div class="wrap">
+    <div class="letter" data-depth="0.03">
+      <i class="tape" aria-hidden="true"></i>
+      <h2 id="whoH" class="set">Why I built this.</h2>
+      <!-- EDIT ME: this is Ghost's own story. Change anything that isn't true to you. -->
       <p>Hi, I'm Ghost.</p>
       <p>I'm a high-school student. The night before a test I'm usually alone with a worksheet, a pen and one question I can't get past.</p>
       <p>Asking a chatbot meant leaving my notes, typing the problem out and copying the answer back. Half the time I copied it without understanding it.</p>
-      <p>So I built what I wanted: a notebook where I write by hand, circle the bit I'm stuck on, and Atlas helps right there on the page. A hint first, so I still do the thinking.</p>
-      <p>I built it for me. Now I want to see if it helps you too. If something confuses you or breaks, tell me. I read everything.</p>
-      <p class="sign hand">Ghost</p>
+      <p>So I built what I wanted: a notebook where I write by hand, circle the bit I'm stuck on, and Atlas answers right there on the page. It points at my mistake instead of just handing me the answer.</p>
+      <p>I built it for me. Now I want to see if it helps you too. That's what the test is for. If something confuses you or breaks, tell me. I read everything.</p>
+      <p class="sign">Ghost</p>
     </div>
-    <div class="side">
-      <h3>I made it while studying</h3>
+    <div class="story-side">
+      <h3>What I promise</h3>
+      <ul class="promise">
+        <li><b>Your boards are yours.</b> Every tester has a private space tied to their own account. Other testers can't open yours.</li>
+        <li><b>Atlas teaches, it doesn't think for you.</b> Hints first if you want them, the full answer whenever you ask.</li>
+        <li><b>I read your feedback.</b> It comes straight to me, and I fix what confuses you.</li>
+        <li><b>You can leave any time.</b> Tell me and I close your access.</li>
+      </ul>
+      <p class="made">I made it while studying</p>
       <ul class="subjects"><li>Chemistry</li><li>Physics</li><li>Biology</li><li>Environmental science</li><li>Arabic</li><li>Islamic studies</li><li>English</li></ul>
-      <h3>Where it's going</h3>
-      <ol class="road">
-        <li><b>Now</b> The test: 10 testers, their own private boards, and me fixing what confuses them.</li>
-        <li><b>Now</b> First classes: Learn mode, Review and class overviews.</li>
-        <li><b>Next</b> Its own app for tablets and phones.</li>
-      </ol>
     </div>
   </div>
 </section>
 
-<!-- THE TEST + APPLY -->
+<!-- THE OTHER THINGS I BUILD -->
+<section class="builds" id="builds" aria-labelledby="buildsH">
+  <div class="builds-stick">
+    <div class="wrap builds-head">
+      <span class="hand-note">not just Law7</span>
+      <h2 id="buildsH" class="set">I build other stuff too.</h2>
+      <p>A home server, an app for keeping friends honest, a Discord community, Windows tools and a screensaver lock. Some are live, some are being tested.</p>
+    </div>
+    <div class="track-wrap"><div class="track" id="track" role="list"></div></div>
+    <div class="wrap builds-foot"><a class="btn" href="projects.html">See all my projects</a><span class="swipe-hint" aria-hidden="true">swipe →</span></div>
+  </div>
+</section>
+
+
+<!-- FOR SCHOOLS -->
+<section class="schools" id="schools" aria-labelledby="schoolsH">
+  <div class="wrap schools-head">
+    <span class="kick">New · For schools</span>
+    <h2 id="schoolsH" class="set">Built by a student. Ready for a class.</h2>
+    <p class="sub">I made Law7 for my own revision. Now a whole class can use it, and a teacher can see how the week went without ever reading anyone's work.</p>
+  </div>
+  <div class="chaps">
+    <article class="chap" data-scene="classes" style="--tint:#FFF3A8">
+      <div class="chap-in">
+        <div class="ct">
+          <ul class="ticklist">
+            <li><b>A class at a glance.</b> Questions per day, who was active and when.</li>
+            <li><b>Numbers, never content.</b> Nobody's pages or questions are shown, to me or to the teacher.</li>
+            <li><b>Share a board with everyone.</b> Post a worksheet once and the whole class gets it.</li>
+            <li><b>A weekly report.</b> A short summary for the teacher, ready to paste.</li>
+            <li><b>AI that keeps them thinking.</b> With Learn mode on, Atlas starts with hints.</li>
+          </ul>
+          <p class="ctaline"><a class="btn main" href="mailto:hello.ghostlymatters@gmail.com?subject=Law7%20for%20my%20school&amp;body=Hi%20Ghost%2C%0A%0ASchool%3A%20%0AClass%20%2F%20grade%3A%20%0ASubjects%3A%20%0AHow%20many%20students%3A%20%0A">Bring Law7 to my school</a><span class="hand-note">looking for 1 or 2 classes to start</span></p>
+        </div>
+        <div class="sc" data-alt="A class register for 11B Chemistry: five students with blue bars for questions this week, a sticky note saying numbers only, never content, and buttons to share a board with all five and send a weekly report to Ms Huda."></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- WHERE IT'S GOING -->
+<section class="next" id="next" aria-labelledby="nextH">
+  <div class="wrap">
+    <h2 id="nextH" class="set">Where I want to take it.</h2>
+    <p class="small-sub">Law7 is a test right now. If it helps people, this is the plan. The testers decide the order.</p>
+    <div class="road">
+      <article><b>Now</b><h3>The test</h3><p>10 testers, their own private boards, and me fixing whatever confuses you.</p></article>
+      <article><b>Now</b><h3>Learn mode and Review</h3><p>Hints first, a meter for trying first, and cards that come back before you forget.</p></article>
+      <article><b>Now</b><h3>First classes</h3><p>One or two classes with a teacher, using class overviews and shared boards.</p></article>
+      <article><b>Next</b><h3>Its own app</h3><p>A proper app for tablets and phones, not just a link.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- MY OTHER PROJECTS -->
+<!-- THE TEST -->
 <section class="test" id="test" aria-labelledby="testH">
   <div class="wrap">
-    <h2 id="testH" class="center">Be one of the first 10.</h2>
-    <p class="sub center">A small test, so I can actually fix what's confusing. Free while I test it.</p>
+    <h2 id="testH" class="set">Be one of the first 10 people to try it.</h2>
+    <p class="sub">Law7 is in a small test, just 10 people, so I can actually fix what's confusing. Every tester gets their own boards and a daily allowance of Atlas questions.</p>
     <div class="spots"><span class="dots" data-dots aria-hidden="true"></span><strong data-open-text>10 of 10 spots open</strong></div>
     <ol class="path">
-      <li><b>Apply</b><span>Tell me what you study and what device you use.</span></li>
-      <li><b>Get your invitation</b><span>If there's a spot, I email you a link. Accept it on Claude.ai and the board opens.</span></li>
-      <li><b>Study as usual</b><span>Real homework and revision, with a daily allowance of Atlas questions.</span></li>
-      <li><b>Tell me what's confusing</b><span>Tap Send feedback in the board. That's the whole job.</span></li>
+      <li><h3>Apply</h3><p>Fill in the short form below. Tell me what you study and what device you use.</p></li>
+      <li><h3>Get your invitation</h3><p>If there's a spot, I email you an invitation link. Open it, accept on Claude.ai, and the board opens.</p></li>
+      <li><h3>Study as usual</h3><p>Use it for real homework and revision. You start with 30 Atlas questions a day.</p></li>
+      <li><h3>Tell me what's confusing</h3><p>Tap Send feedback in the board when something's unclear or breaks. That's the whole job.</p></li>
     </ol>
   </div>
 </section>
 
+<!-- APPLY -->
 <section class="apply" id="apply" aria-labelledby="applyH">
   <div class="wrap"><div class="card">
-    <div class="apply-copy">
+    <div>
       <h2 id="applyH">Apply to test</h2>
       <p>It takes about a minute. I read every application myself and reply to the people I can fit in.</p>
       <p class="need"><b>You need a Claude.ai account.</b> The email you enter must be the one you sign in to Claude.ai with, because that is where the invitation works.</p>
-      <p><a class="btn ghost small" data-board href="#">I already have access: open the board</a></p>
+      <p style="margin-top:22px"><a class="btn small" data-board href="#">I already have access: open the board</a></p>
     </div>
     <form id="applyForm" novalidate>
-      <div class="two-f">
+      <div class="two">
         <label>First name<input name="name" autocomplete="given-name" required></label>
         <label>Email of your Claude.ai account<small>The email you sign in to Claude.ai with. Your invitation link is sent here.</small><input name="contact" id="contactIn" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label>
       </div>
@@ -284,31 +361,55 @@
 
 <!-- QUESTIONS -->
 <section class="faq" id="faq" aria-labelledby="faqH">
-  <div class="wrap narrow">
-    <h2 id="faqH" class="center">Questions</h2>
+  <div class="wrap"><div class="col">
+    <h2 id="faqH">Questions</h2>
     <details><summary>Does it cost anything?</summary><p>Testing is free.</p></details>
     <details><summary>What do I need?</summary><p>A modern browser. A tablet with a pen is the best fit, but a finger, a mouse or a laptop trackpad also work.</p></details>
-    <details><summary>Will Atlas just do my homework?</summary><p>Not with Learn mode on. It starts with a hint and lets you try. You can always ask for the full steps, and then it asks you to explain them back.</p></details>
-    <details><summary>Who can see my boards?</summary><p>Your boards are sealed under your own key and other testers can't open them. Admin and class screens only show counts.</p></details>
+    <details><summary>Who can see my boards?</summary><p>Your boards are saved under your own account and other testers can't open them.</p></details>
     <details><summary>Why do you need my Claude.ai email?</summary><p>Law7 runs inside Claude.ai. I invite you with the email your Claude account uses, and Claude.ai asks you to accept when you open the link. If you use a different email than your Claude account, the invitation will not work on your account.</p></details>
-    <details><summary>Can my school or class use it?</summary><p>Yes, that's the next step. I can group students into a class, share a board with all of them, and send the teacher a weekly report with counts only. Use the "Bring Law7 to my school" button and tell me about your class.</p></details>
+    <details><summary>Will Atlas just do my homework?</summary><p>Not if you don't want it to. With Learn mode on it starts with a hint and lets you try first. You can always ask for the full steps, and then it asks you to explain them back.</p></details>
+    <details><summary>Can my school or class use it?</summary><p>That's the next step. I can group students into a class, share a board with all of them at once, and send the teacher a weekly report with numbers only, never anyone's work. Use "Bring Law7 to my school" and tell me about your class.</p></details>
     <details><summary>Why only 10 people?</summary><p>I'm paying for the Atlas questions myself, and a small group lets me fix things fast and keeps everyone's daily allowance generous.</p></details>
     <details><summary>How do I leave the test?</summary><p>Stop using it whenever you like. If you want your access closed, message me and I'll do it.</p></details>
-  </div>
+  </div></div>
 </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a class="logo" href="#top"><img src="assets/favicon.svg" alt="" width="22" height="22"><span>Law<b>7</b></span></a>
-    <nav aria-label="More"><a href="projects.html">My other projects</a><a href="#faq">Questions</a><a data-board href="#">Open the board</a><a href="classic.html">The old page</a></nav>
-    <p>Law7: an early test, made by Ghost. Atlas runs on Claude, made by Anthropic; Law7 is an independent project. © 2026 GhostlyMatters</p>
+<!-- The way down, at the end: the paper fades to night (dusk), then the door: the other projects rise in at different
+     depths and the footer sits at the bottom of that room. The projects themselves live on projects.html.
+     Stars, pictures and the "psst" pill come from js/door.js. -->
+<div class="dusk" id="dusk" aria-hidden="true">
+  <div class="dusk-stars"></div>
+  <p class="dusk-note">it gets darker down here… keep going</p>
+  <div class="dusk-chev">
+    <svg viewBox="0 0 46 22"><path d="M4 4l19 14L42 4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 46 22"><path d="M4 4l19 14L42 4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 46 22"><path d="M4 4l19 14L42 4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
-</footer>
+</div>
+<aside class="door" id="door" aria-labelledby="doorH">
+  <div class="door-stage">
+    <div class="door-sky" aria-hidden="true"></div>
+    <div class="door-stars" aria-hidden="true"></div>
+    <div class="door-cards" aria-hidden="true"></div>
+    <div class="door-copy">
+      <span class="door-note">psst, one more thing</span>
+      <h2 id="doorH">I build other stuff too</h2>
+      <p>A home server, Accountable, a Discord community, a screensaver that locks my PC and more. They live in their own room, away from Law7.</p>
+      <a class="btn" href="projects.html">See my other projects</a>
+    </div>
+    <footer class="door-foot"><span>Law7: an early test, made by Ghost. Atlas runs on Claude, made by Anthropic; Law7 is an independent project. © 2026 GhostlyMatters</span> <a href="#top">Back to top</a></footer>
+  </div>
+</aside>
 
 <script src="js/config.js"></script>
+<script src="js/demo.js"></script>
 <script src="js/pad.js"></script>
-<script src="js/v2.js"></script>
+<script src="js/showcase.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/main.js"></script>
+<script src="js/door.js"></script>
+<script src="js/more.js"></script>
 </body>
 </html>

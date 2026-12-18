@@ -4,11 +4,11 @@
   var g=document.getElementById("tiles"),dlg=document.getElementById("toolDlg");if(!g||!dlg)return;
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var T=[
-    {id:"periodic",t:"Periodic table",s:"All 118 elements. Search, tap, colour by type or state.",tint:"#E7E0FF",video:"assets/shots/periodic",
+    {id:"periodic",t:"Periodic table",s:"All 118 elements. Search, tap, colour by type or state.",tint:"#E7E0FF",video:"assets/shots/periodic",thumb:"assets/shots/periodic-thumb.jpg",
      lead:"Every element one tap away. Search by name, symbol or number and the rest of the table fades out.",
      can:["Find an element by name, symbol or atomic number","See its mass, electron configuration, electronegativity, oxidation states, melting and boiling point","Colour the table by type, or by state at room temperature","Put the table on your page with your picked elements highlighted"],
      atlas:"Atlas looks element numbers up here too, so it never has to remember an atomic mass."},
-    {id:"calc",t:"Scientific calculator",s:"Brackets, powers, sin, log. It never leaves the board.",tint:"#DCE5FF",video:"assets/shots/calculator",
+    {id:"calc",t:"Scientific calculator",s:"Brackets, powers, sin, log. It never leaves the board.",tint:"#DCE5FF",video:"assets/shots/calculator",thumb:"assets/shots/calculator-thumb.jpg",
      lead:"A proper scientific calculator, one tap from your page. The answer updates as you type.",
      can:["Brackets, powers, roots, factorial and percent","sin, cos, tan and their inverses, plus ln and log","Degrees or radians, and Ans to reuse your last answer","Write the result straight onto your page"],
      atlas:"Atlas checks its own arithmetic with a calculator too, instead of doing sums in its head."},
@@ -24,6 +24,14 @@
      lead:"Bring your real homework in and write on it.",
      can:["Open a PDF or a past paper: every page is a page you can write on","Paste a screenshot or add a photo of a worksheet","Drop in a study pack and each question becomes its own page","Folders keep each subject apart","Export the pages you pick as one PDF with bookmarks"],
      atlas:"Atlas sees the page and your writing together, so it can answer about the exact question you're on."},
+    {id:"present",t:"Present",s:"Full screen, page by page, with a laser pointer.",tint:"#FFE0E6",scene:"present",
+     lead:"Turn your pages into a presentation without leaving the board.",
+     can:["Full screen, one page at a time, fitted to the screen","Tap the edges or use the arrow keys to move","A laser pointer that fades by itself and never saves","Switch to Draw to write on the page while you present"],
+     atlas:"Your notes become the slides, so a class presentation is one tap away."},
+    {id:"kit",t:"Stickers, pins and pages",s:"A4 or Letter pages, a smarter eraser, stickers and pins.",tint:"#E7E0FF",scene:"kit",
+     lead:"The small things that make a board feel like your notebook.",
+     can:["Pages that stay infinite, or become A4 or Letter and export cut exactly at the sheet","Erase a whole stroke or just part of one, or only the highlighter","Stickers: ticks, stars, subject badges, or make your own","Pin a formula sheet that floats above the page while you write"],
+     atlas:"Nothing you wrote is ever deleted when you change the page size."},
     {id:"together",t:"Study together",s:"Two people, one page, Atlas helping both.",tint:"#FFE9C7",scene:"together",
      lead:"Study with a friend on the same page, with Atlas helping both of you.",
      can:["Write on the same page together","See each other's writing appear","Ask Atlas on the shared page","I link the two of you up myself"],
@@ -37,7 +45,7 @@
     var b=document.createElement("button");b.type="button";b.className="tile";b.setAttribute("aria-haspopup","dialog");
     b.innerHTML='<span class="tmedia" style="background:'+t.tint+'"></span><span class="tbody"><strong>'+t.t+'</strong><span>'+t.s+'</span></span><span class="tgo" aria-hidden="true">See it</span>';
     var m=b.firstChild;
-    if(t.video){var im=new Image();im.src=t.video+".jpg";im.alt="";im.loading="lazy";im.decoding="async";m.appendChild(im);m.classList.add("shot")}
+    if(t.video){var im=new Image();im.src=t.thumb||(t.video+".jpg");im.alt="";im.loading="lazy";im.decoding="async";m.appendChild(im);m.classList.add("shot")}
     else if(window.Law7Scene&&Law7Scene.has(t.scene)){var h=document.createElement("span");h.className="tsc";m.appendChild(h);t._thumb=Law7Scene.make(t.scene,h,"");m.classList.add("scn")}
     b.addEventListener("click",function(){open(i,b)});
     g.appendChild(b);

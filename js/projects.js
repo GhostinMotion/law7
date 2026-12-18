@@ -9,7 +9,7 @@
   function media(p){
     if(p.media){
       if(/\.(mp4|webm)$/i.test(p.media))return '<video src="'+esc(p.media)+'" autoplay muted loop playsinline aria-label="'+esc(p.alt||p.name)+'"></video>';
-      return '<img src="'+esc(p.media)+'"'+(p.hover?' data-poster="'+esc(p.media)+'" data-hover="'+esc(p.hover)+'"':'')+' alt="'+esc(p.alt||p.name)+'" decoding="async">';
+      return '<img'+(p.ratio?' style="aspect-ratio:'+esc(p.ratio)+'"':'')+' src="'+esc(p.media)+'"'+(p.hover?' data-poster="'+esc(p.media)+'" data-hover="'+esc(p.hover)+'"':'')+' alt="'+esc(p.alt||p.name)+'" decoding="async">';
     }
     return "";
   }
