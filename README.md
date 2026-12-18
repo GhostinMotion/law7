@@ -12,6 +12,8 @@ Edit `js/config.js`:
   - `email`: the form opens the visitor's mail app with the answers filled in.
   - Leave both empty and the form shows the answers as a message to copy and send you another way.
 
+**Dec 2026 redesign:** `index.html` now uses `css/v2.css` and `js/v2.js` (dark, Apple-style, Learn mode, Review, For schools). The apply form, email popup and EmailJS settings work exactly as before (same ids, same `js/config.js`). Screenshots of the new features are in `assets/v2/`. The previous page is kept as `classic.html` (uses `css/site.css` and the old scripts) to roll back: rename it to `index.html`.
+
 Text lives in `index.html` (plain words, easy to edit; the "Why I built this" letter has an `EDIT ME` comment). Other files:
 - `js/showcase.js`: the scroll-driven feature scenes (write, ask, read, fix, draw, worksheets) and the little animated pictures reused in the tool popups.
 - `js/tiles.js`: the tool cards and their popups. The periodic table and calculator are looping videos recorded from the real board (`assets/shots/`).
